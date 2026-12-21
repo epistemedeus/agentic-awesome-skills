@@ -3,7 +3,7 @@ name: x402-bazaar-check
 description: Find a listed x402 GET that a buyer missed in Coinbase Bazaar search, or check an unpaid resource response before listing.
 category: development
 risk: safe
-source: https://github.com/epistemedeus/x402-data-gateway-skills/blob/f11c60d4f4c43f2b4e596368d4d506cfedab985d/skills/x402-bazaar-check/SKILL.md
+source: https://github.com/epistemedeus/x402-data-gateway-skills/blob/1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a/skills/x402-bazaar-check/SKILL.md
 source_repo: epistemedeus/x402-data-gateway-skills
 source_type: community
 date_added: '2026-12-04'
@@ -38,7 +38,7 @@ Review the pinned checker, its local imports, and the files it reads before exec
 
 Start with the catalog. This path reads public metadata from Coinbase without calling the seller's endpoint.
 
-1. Use the seller's exact URL, public `payTo` and public search terms. For an authorized Coinbase lookup, start at `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant` with `payTo`, `limit=100` and `offset=0`. Advance the offset by 100 until you cover `pagination.total`.
+1. Use public search terms. Copy the exact URL and public `payTo` from the seller, preserving case. For an authorized Coinbase lookup, start at `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant` with `payTo`, `limit=100` and `offset=0`. Advance the offset by 100 until you cover `pagination.total`.
 2. Match `resource`, `extensions.bazaar.info.input.method` and a recipient in `accepts[].payTo` on the same row. A POST at the same URL is a different listing. If a page fails, the total changes, fewer distinct routes arrive than promised or a matching row lacks a method or recipient, report an incomplete lookup. If the GET is absent from a complete inventory, use the challenge check below.
 3. For a listed GET, repeat the buyer's search with and without the public recipient. Replace the three sample values below. The two Bash requests send the search words twice and the recipient once to Coinbase. The URL stays local.
 
@@ -114,5 +114,6 @@ Use an authorized target or caller-supplied files. Any network requests send onl
 
 ## Sources and related skills
 
-- [Canonical skill and catalog examples](https://github.com/epistemedeus/x402-data-gateway-skills/blob/f11c60d4f4c43f2b4e596368d4d506cfedab985d/skills/x402-bazaar-check/SKILL.md)
+- [Original skill](https://github.com/epistemedeus/x402-data-gateway-skills/blob/1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a/skills/x402-bazaar-check/SKILL.md)
+- [Merchant inventory and search examples, adapted for this guide](https://github.com/epistemedeus/x402-data-gateway-skills/blob/f11c60d4f4c43f2b4e596368d4d506cfedab985d/skills/x402-bazaar-check/SKILL.md)
 - [Checker source and notice](https://github.com/epistemedeus/x402-data-gateway-skills/tree/1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a/actions/x402-bazaar-check)
